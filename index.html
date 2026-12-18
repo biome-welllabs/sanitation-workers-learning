@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600&display=swap">
 <style>
-/* VOICE consultant-grade learning: calm, exact, few colours, no decoration
+/* VOICE consultant-grade learning: calm, exact; the 2026-12 refresh layer at the end adds warmth, progress and rewards
    IDEA a strategy-firm training workbook: action titles, exhibits, key-takeaway boxes, ruled tables
    PICTURE exhibits: process flowcharts, org charts, swimlanes, phase charts, framework grids
    COLOUR white ground, deep navy for bands and ink, one blue accent per course in muted tones, greys
@@ -363,6 +363,110 @@ table{font-size:14px}th,td{padding:8px 12px}
 }
 @media(max-width:960px) and (min-width:641px){.ly{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.ly .lv{grid-column:1/-1}.ly.hd{display:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+/* ===== REFRESH 2026-12: brighter, warmer, more rewarding =====
+   VOICE still exact and plain; the reward comes from progress, streaks and badges, not decoration on the content
+   COLOUR navy ink, teal-to-indigo hero gradient, amber for streak and XP, emerald for correct, coral for wrong */
+:root{--r:14px;--sh:0 1px 2px rgba(11,31,58,.06),0 6px 20px rgba(11,31,58,.07);--shh:0 2px 4px rgba(11,31,58,.08),0 14px 34px rgba(11,31,58,.14);--amber:#f59e0b;--amberbg:#fff6e5;--teal:#0f9f8f;--violet:#6d5bd0;--soft:#f4f6fb;--tint:#eef4ff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--sh:0 1px 2px rgba(0,0,0,.4),0 6px 20px rgba(0,0,0,.35);--shh:0 2px 4px rgba(0,0,0,.5),0 14px 34px rgba(0,0,0,.5);--amberbg:#2a2010}}
+:root[data-theme=dark]{--sh:0 1px 2px rgba(0,0,0,.4),0 6px 20px rgba(0,0,0,.35);--shh:0 2px 4px rgba(0,0,0,.5),0 14px 34px rgba(0,0,0,.5);--amberbg:#2a2010}
+body{background:var(--bg)}
+.top{backdrop-filter:saturate(1.4) blur(10px);background:color-mix(in srgb,var(--bg) 82%,transparent)}
+.logo{background:linear-gradient(135deg,#0f9f8f,#3b5bdb)!important;color:#fff!important;border-radius:10px!important}
+/* hero bands */
+.band{position:relative;overflow:hidden;background:radial-gradient(1200px 400px at 110% -10%,rgba(45,212,191,.35),transparent 60%),radial-gradient(800px 380px at -10% 120%,rgba(99,102,241,.45),transparent 60%),linear-gradient(125deg,#0b1f3a 0%,#13315c 55%,#0d4d5c 100%);border-top:0;padding-top:40px;padding-bottom:38px}
+.band::after{content:"";position:absolute;inset:auto 0 0 0;height:4px;background:linear-gradient(90deg,var(--cl,#2dd4bf),#818cf8,#f59e0b)}
+.band h1{letter-spacing:-.01em}
+.band .btn{border-radius:999px;box-shadow:0 6px 18px rgba(0,0,0,.25);transition:transform .15s,box-shadow .15s}
+.band .btn:hover{transform:translateY(-2px)}
+.btn{border-radius:999px;transition:transform .12s,box-shadow .15s,background .15s}
+.btn:active{transform:scale(.97)}
+/* sections */
+.sec{border-bottom:0;padding-bottom:0;position:relative}
+.sec h2{position:relative;padding-bottom:6px}
+.sec h2::after{content:"";position:absolute;left:0;bottom:0;width:44px;height:3px;border-radius:3px;background:linear-gradient(90deg,var(--c),#2dd4bf)}
+/* cards everywhere */
+.course,.tools a,.stg a,.card,.stat,.panel,.note,.hit,.syl a,.pager a,.cmp>div,.mcard,.tk,.ft,.fs{border-radius:var(--r)!important}
+.course,.tools a,.stg a,.hit,.syl a,.pager a{box-shadow:var(--sh);transition:transform .18s ease,box-shadow .18s ease,border-color .18s}
+.course:hover,.tools a:hover,.stg a:hover,.hit:hover,.syl a:hover,.pager a:hover{transform:translateY(-3px);box-shadow:var(--shh)}
+.course{border-top:0;position:relative;overflow:hidden;padding-top:20px}
+.course::before{content:"";position:absolute;inset:0 0 auto 0;height:5px;background:linear-gradient(90deg,var(--c),#2dd4bf)}
+.course .meter{height:8px;border-radius:99px}
+.course .meter i{border-radius:99px;background:linear-gradient(90deg,var(--c),#2dd4bf);transition:width .8s cubic-bezier(.2,.8,.2,1)}
+.tools .ti{display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:var(--tint);color:var(--c);flex:none}
+.stgh{border-radius:var(--r)!important;background:linear-gradient(120deg,#0b1f3a,#1e3a6e)!important}
+/* quiz */
+.opt{border-radius:12px;transition:transform .12s,border-color .15s,background .15s,box-shadow .15s}
+.opt:hover:not(:disabled){transform:translateX(3px);box-shadow:var(--sh)}
+.opt.right{animation:pop .35s ease}
+.opt.wrong{animation:shake .4s ease}
+@keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.03)}100%{transform:scale(1)}}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}}
+.prog{height:10px!important;border-radius:99px!important;overflow:hidden}
+.prog i{border-radius:99px;background:linear-gradient(90deg,var(--c),#2dd4bf)!important;transition:width .4s ease}
+.drillnum{background:linear-gradient(120deg,var(--c),#0f9f8f);-webkit-background-clip:text;background-clip:text;color:transparent!important}
+/* page enter */
+main>*{animation:rise .35s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+/* top bar stats */
+.gpill{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:700;white-space:nowrap}
+.gpill a{display:inline-flex;align-items:center;gap:5px;padding:6px 11px;border-radius:99px;text-decoration:none;color:var(--ink);background:var(--soft);border:1px solid var(--line)}
+.gpill .fire{background:var(--amberbg);border-color:color-mix(in srgb,var(--amber) 40%,transparent);color:#b45309}
+:root[data-theme=dark] .gpill .fire{color:#fbbf24}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .gpill .fire{color:#fbbf24}}
+@media(max-width:700px){.gpill .xpw{display:none}}
+/* home gamification panel */
+.gpanel{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:-26px 0 0;position:relative;z-index:2}
+.gstat{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;box-shadow:var(--sh);display:flex;gap:12px;align-items:center}
+.gstat .gi{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-size:22px;flex:none}
+.gstat b{display:block;font:700 22px/1.1 Inter,system-ui,sans-serif}
+.gstat small{color:var(--mute);font-size:12.5px;font-weight:600}
+.gi.f{background:var(--amberbg)}.gi.x{background:#ede9fe}.gi.g{background:#dcfce7}.gi.b{background:#e0f2fe}
+:root[data-theme=dark] .gi.x,:root[data-theme=dark] .gi.g,:root[data-theme=dark] .gi.b{background:var(--soft)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .gi.x,:root:not([data-theme=light]) .gi.g,:root:not([data-theme=light]) .gi.b{background:var(--soft)}}
+.lvbar{height:6px;border-radius:99px;background:var(--soft);margin-top:6px;overflow:hidden}.lvbar i{display:block;height:100%;background:linear-gradient(90deg,var(--violet),#a78bfa);border-radius:99px}
+@media(max-width:900px){.gpanel{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* figure of the day */
+.fotd{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:18px;align-items:center;margin-top:22px;padding:18px 20px;border-radius:var(--r);background:linear-gradient(120deg,var(--tint),color-mix(in srgb,#2dd4bf 12%,var(--panel)));border:1px solid var(--line);box-shadow:var(--sh)}
+.fotd .num{font:700 34px/1 "Source Serif 4",Georgia,serif;color:var(--c)}
+.fotd small{display:block;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+.fotd .ans{filter:blur(6px);transition:filter .3s;user-select:none}
+.fotd.open .ans{filter:none;user-select:auto}
+@media(max-width:640px){.fotd{grid-template-columns:minmax(0,1fr)}}
+/* badges */
+.badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.bdg{display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;padding:14px 10px;border-radius:var(--r);border:1px solid var(--line);background:var(--panel);box-shadow:var(--sh)}
+.bdg .em{font-size:30px;line-height:1;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#fde68a,#f59e0b);box-shadow:inset 0 -3px 0 rgba(0,0,0,.12)}
+.bdg b{font-size:13.5px}.bdg small{font-size:12px;color:var(--mute);line-height:1.35}
+.bdg.lock{opacity:.55}.bdg.lock .em{background:var(--soft);filter:grayscale(1)}
+.goal{display:flex;align-items:center;gap:10px}
+/* toast + confetti */
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,30px);opacity:0;z-index:90;display:flex;gap:12px;align-items:center;padding:12px 18px 12px 14px;border-radius:16px;background:#0b1f3a;color:#fff;box-shadow:0 18px 40px rgba(0,0,0,.3);transition:transform .35s cubic-bezier(.2,.9,.3,1.3),opacity .25s;max-width:min(92vw,440px)}
+.toast.on{transform:translate(-50%,0);opacity:1}
+.toast .em{font-size:28px}.toast b{display:block}.toast small{opacity:.85}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:89}
+.xpfly{position:fixed;z-index:95;font-weight:800;color:#f59e0b;pointer-events:none;animation:fly 1s ease forwards;text-shadow:0 1px 0 rgba(0,0,0,.15)}
+@keyframes fly{to{transform:translateY(-46px);opacity:0}}
+/* where sources differ */
+.chipbar{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0 4px}
+.chipbar button{display:inline-flex;align-items:center;gap:8px;min-height:38px;padding:6px 14px;border-radius:99px;border:1px solid var(--line);background:var(--panel);cursor:pointer;font-weight:600;font-size:14px}
+.chipbar button i{font-style:normal;font-size:12px;background:var(--soft);border-radius:99px;padding:1px 8px}
+.chipbar button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chipbar button.on i{background:rgba(255,255,255,.2)}
+.dgrid{display:grid;align-items:start;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px;margin-top:16px}
+.dcard{--s:#64748b;display:flex;flex-direction:column;gap:10px;padding:18px;border-radius:var(--r);background:var(--panel);border:1px solid var(--line);border-top:5px solid var(--s);box-shadow:var(--sh);scroll-margin-top:90px}
+.dcard.st-settled{--s:#16a34a}.dcard.st-unclear{--s:#f59e0b}.dcard.st-moving{--s:#6366f1}.dcard.st-resolved{--s:#0ea5e9}
+.dcard header{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.sbadge{font-size:12px;font-weight:800;letter-spacing:.03em;padding:3px 10px;border-radius:99px;color:#fff;background:var(--s)}
+.dcard header small{color:var(--mute);font-size:12.5px}
+.dcard h3{margin:0;font-size:19px}
+.tell{background:color-mix(in srgb,var(--s) 9%,var(--panel));border-radius:12px;padding:12px 14px}
+.tell small{display:block;font-size:11.5px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--s)}
+.tell p{margin:4px 0 0;font-size:15.5px;line-height:1.5}
+.dcard details summary{cursor:pointer;font-weight:700;font-size:14px;color:var(--c);min-height:30px;display:flex;align-items:center}
+.srcs{margin:8px 0 0;padding-left:20px;display:grid;gap:8px;font-size:14px}
+.srcs b{display:block;font-size:13px}.srcs span{color:var(--ink)}
+.howq{display:flex;gap:8px;font-size:13.5px;color:var(--mute);margin:10px 0 0}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
@@ -371,7 +475,7 @@ table{font-size:14px}th,td{padding:8px 12px}
 <button class="menu" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="side"><svg class="i" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
 <button class="brand" id="brand"><span class="logo" aria-hidden="true">S</span>Sanitation Workers <b>Learning Academy</b></button>
 <div class="srch"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="q" type="search" placeholder="Search lessons, figures and terms" aria-label="Search"></div>
-<span class="pill" id="pp"></span>
+<span class="pill" id="pp" hidden></span><span class="gpill" id="gp" aria-label="Your streak and points"></span>
 <button class="thm" id="thm" type="button"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"/></svg><span>Dark mode</span></button>
 </header>
 <div class="scrim" id="scrim"></div>
@@ -551,11 +655,11 @@ q:[["Who receives the ₹250 per validated waste-picker profile?",["The worker",
 ["What is the worker’s part at the camp?",["Pay a fee","Attend the camp and give consent","Bring a contractor","Submit a loan application"],1,"Attend and give consent."]]});
 
 L.push({id:"d1-15",m:"d1",ref:"Slide 17",t:"Registration is not the same as benefit receipt",lead:"Sewer / septic tank workers, 23 April 2026: 89,248 validated; 87,037 PPE kits; 76,247 health cover; 983 machine subsidies. A dated snapshot, not a coverage rate.",
-b:[["bars","Sewer and septic tank workers, 23 April 2026",[["Validated SSWs",89248],["Received PPE kits",87037],["Health coverage",76247],["Machine subsidy beneficiaries",983]]],
+b:[["bars","Sewer and septic tank workers, 23 April 2026",[["Validated SSWs",89248],["Received PPE kits",87037],["Health coverage",76247],["Machine-subsidy recipients (364 vehicles)",983]]],
 ["stats",[["3,78,547","profiled waste pickers"],["2,52,163","validated waste pickers"],["1,31,864","waste pickers provided PPE kits"]],"Waste pickers, same release"],
 ["note","warn","Profiling, validation and benefits are different measures. Counts are not additive or a population coverage rate."],
-["src","PIB update, 23 April 2026, PRID 2255017: the one release reporting both groups on the same definitions; not the latest count. Later releases (Sept–Oct 2026) report 90,186–90,194 verified SSWs and 3,36,492–5,00,013 profiled waste pickers; the releases do not explain the differences (report §6)."]],
-kp:["89,248 validated vs 983 machine subsidies.","Waste pickers: 3,78,547 profiled, 2,52,163 validated, 1,31,864 PPE.","This release is used because both groups use the same definitions."],
+["src","PIB update, 23 April 2026, PRID 2255017: the one release reporting both groups on the same definitions; not the latest count. Later releases (Sept–Oct 2026) report 90,186–90,194 verified SSWs and 2,51,756–5,00,013 profiled and 3,15,593–3,36,492 validated waste pickers; the releases do not explain the differences (report §6). Oct 2026 figure is “validated” (DD India, 27 Oct 2026)."]],
+kp:["89,248 validated vs 983 machine-subsidy recipients (364 vehicles).","Waste pickers: 3,78,547 profiled, 2,52,163 validated, 1,31,864 PPE.","This release is used because both groups use the same definitions."],
 q:[["How many SSWs had machine subsidies on 23 April 2026?",["983","76,247","87,037","1,562"],0,"983."],
 ["Why does this lesson use the April 2026 release rather than the latest?",["It is the newest","It is the one release reporting both groups on the same definitions","It has the biggest numbers","It covers Karnataka only"],1,"Consistent definitions across both groups."]]});
 
@@ -673,7 +777,7 @@ q:[["Which MUDRA loan is for expanding after repaying a Tarun loan?",["Shishu","
 ["Stand-Up India is for…",["Anyone 18+","SC, ST or women starting a greenfield business","Street vendors","Students"],1,"₹10 lakh to ₹1 crore, up to 85% of project cost."],
 ["PMEGP subsidy for an SC applicant in a rural area:",["15%","25%","35%","50%"],2,"25% urban / 35% rural for special categories."]]});
 
-L.push({id:"d2-06",m:"d2",ref:"Slides 8–9",t:"Karnataka schemes and subsidies (KSSKDC)",lead:"The state keeps the ₹40,000 one-time cash that NAMASTE no longer funds.",
+L.push({id:"d2-06",m:"d2",ref:"Slides 8–9",t:"Karnataka schemes and subsidies (KSSKDC)",lead:"Karnataka pays the ₹40,000 one-time cash through KSSKDC. NAMASTE carries only a token budget entry for it, so national payment to new cases is unconfirmed.",
 b:[["tbl",["KSSKDC scheme","What it gives"],[
 "Cash",["One-time cash","₹40,000 for identified manual scavengers in Karnataka"],
 "Subsidy plus loan for a new livelihood",
@@ -775,7 +879,7 @@ q:[["If a worker is not on the survey list, they should…",["Wait for the next 
 
 L.push({id:"d3-03",m:"d3",ref:"Slide 4",t:"If a worker is hurt or dies, neither scheme pays",lead:"Supreme Court orders set compensation; the agency concerned pays. It sits outside SRMS and NAMASTE.",
 b:[["tbl",["Order","Amount"],[["2014 order","₹10 lakh per death"],["October 2023 order","₹30 lakh per death"],["Disability","At least ₹10 lakh"],["Permanent disability","At least ₹20 lakh"]]],
-["stats",[["1,056","deaths recorded, 1993 to June 2023 (24 states and UTs)"],["182","deaths, January 2023 to June 2026"]]],
+["stats",[["1,056","deaths recorded, 1993 to June 2023 (24 states and UTs)"],["182","deaths, January 2023 to June 2026"],["1,313","deaths, 1993 to June 2025 (NCSK dynamic data)"],["332","deaths in 18 states and UTs, January 2021 to June 2026 (Lok Sabha, 2026)"]],"NCSK updates its counts as states report, so totals differ by date. Quote the figure with its date and source."],
 ["note","warn","Yet the 2024–25 government survey found no manual scavengers in any district."],
 ["note","key","Families of earlier unpaid deaths are also owed ₹30 lakh (Jan 2026 order). Cases settled at ₹10 lakh are not reopened."],
 ["src","SC23 para 96; SC26 para 4; PIB22 p.6; NG23 p.2; PIB26A (NCSK data). The two death counts overlap by six months."]],
@@ -839,12 +943,12 @@ b:[["ul",[
 "It still helps manual scavengers start a new livelihood and, from 2024–25, also covers waste pickers in both towns and villages.",
 "NAMASTE added a ₹4,000 safety kit for surface-cleaning sewer and septic tank workers; MoHUA supplies kits for workers who enter manually in emergencies. It also added safety training and Ayushman Bharat cover for workers and eligible families left after health-scheme de-duplication. At the same time, it did not continue the ₹40,000 cash payment in full, made no provision for the SRMS interest subsidy, and reduced the repayment break from two years to up to six months.",
 "Neither SRMS nor NAMASTE provides a compensation payment for a worker’s death or injury. The Supreme Court orders cited require ₹30 lakh for each qualifying death and set separate minimum amounts for disability. These court-ordered payments are separate from scheme benefits.",
-"By September 2026, 90,186 sewer and septic tank workers had been verified. A separate government release reported that 983 people had received ₹34.16 crore in machine subsidies—about one recipient for every 92 verified workers. The release does not establish that all 983 were drawn only from the 90,186 verified workers.",
+"By September 2026, 90,186 sewer and septic tank workers had been verified. A separate government release reported that 983 people had received ₹34.16 crore in machine subsidies—about one recipient for every 92 verified workers. The April 2026 release (PRID 2255017) says the subsidy bought 364 vehicles, so several recipients share one vehicle. The release does not establish that all 983 were drawn only from the 90,186 verified workers.",
 "NAMASTE’s 2023 rules applied up to 31 March 2026 and say the scheme may continue after an evaluation by MoSJE and MoHUA. ₹110 crore is shown for 2026–27 in the cited budget source, but the documents reviewed do not set out the next-phase rules.",
 "The waste-picker component was scaled back in the 2025–26 budget: 15,000 trainees and 100 collection centres were funded, against 75,000 trainees and 750 centres in the original 2024–26 plan."]],
 ["note","info","Notes: the guidelines distinguish the scheme goal (safety and dignity) from the first intended outcome (zero fatalities). The ₹4,000 kit is for surface-cleaning workers; MoHUA supplies kits for emergency manual entry. The 1-in-92 ratio is calculated from 983 ÷ 90,186, and the two figures come from different reporting categories."],
 ["src","SRMS13 pp.1–2; PIB26A; NG23 pp.4–6, 11, 12–14, 4, 21; PIB25 p.1; WPR pp.3, 7; NGR pp.14, 16; SC23; SC26; PIB26B; EXP27."]],
-kp:["₹4,000 safety kit for surface-cleaning SSWs.","Lost: ₹40,000 cash not in full, no interest subsidy, break 2 yrs → up to 6 months.","983 machine subsidies (₹34.16 crore) ≈ 1 per 92 verified workers.","Waste-picker budget 2025–26: 15,000 trainees, 100 centres vs 75,000 and 750 planned."],
+kp:["₹4,000 safety kit for surface-cleaning SSWs.","Lost: ₹40,000 cash not in full, no interest subsidy, break 2 yrs → up to 6 months.","983 machine-subsidy recipients (₹34.16 crore; 364 vehicles) ≈ 1 recipient per 92 verified workers.","Waste-picker budget 2025–26: 15,000 trainees, 100 centres vs 75,000 and 750 planned."],
 q:[["How much was paid in machine subsidies to 983 people?",["₹20.36 crore","₹34.16 crore","₹52.51 crore","₹110 crore"],1,"₹34.16 crore (PIB26B)."],
 ["NAMASTE cut the repayment break from…",["Six months to two years","Two years to up to six months","Five years to two","It did not change"],1,"Two years → up to six months."],
 ["Which did NAMASTE NOT provide?",["Safety kit","Ayushman Bharat cover","The SRMS interest subsidy","Safety training"],2,"No provision for the interest subsidy."]]});
@@ -948,15 +1052,15 @@ q:[["Under the model contract, harassment complaints must be answered within…"
 ["How should the 2024–25 survey finding of no manual scavengers be read?",["As proof the practice has ended","Alongside continuing deaths, which show dangerous cleaning still happens","As a Karnataka-only result","As a court order"],1,"Deaths show dangerous cleaning continues."]]});
 
 L.push({id:"r-09",m:"r",ref:"Section 6",t:"How far has NAMASTE reached?",lead:"About 90,000 sewer workers are verified, but only 983 got machine subsidies and 483 manual scavengers got a business subsidy. Official counts do not always agree.",
-b:[["stats",[["89,248","SSWs validated, April 2026"],["90,194","verified, October 2026"],["88,222","given safety kits"],["80,180","with Ayushman cards"],["983","machine subsidies (Sept 2026)"],["483","manual scavengers and family given a business subsidy, 2023–24 to 2025–26"]]],
+b:[["stats",[["89,248","SSWs validated, April 2026"],["90,194","verified, October 2026"],["88,222","given safety kits"],["80,180","with Ayushman cards"],["983","machine-subsidy recipients, 364 vehicles"],["483","manual scavengers and family given a business subsidy, 2023–24 to 2025–26"]]],
 ["note","warn","These figures come from different government releases and dates, so they should not be added up."],
 ["h","Official counts do not always agree"],
-["tbl",["Release","Waste pickers profiled","Validated"],[["April 2026","3,78,547","2,52,163"],["September 2026 (ministry)","5,00,013","3,15,593"],["A month later","3,36,492 “profiled”","—"]],"num"],
+["tbl",["Release","Waste pickers profiled","Validated"],[["April 2026","3,78,547","2,52,163"],["September 2026 (ministry)","5,00,013","3,15,593"],["22 September 2026 (ministry)","2,51,756","—"],["27 October 2026 (DD India)","—","3,36,492"]],"num"],
 ["p","These may count different steps, but the releases do not explain the difference."],
 ["note","key","The 2023 rules ran until 31 March 2026 and say the scheme may continue after a review by the two ministries. A 2026–27 budget line is cited, but the documents reviewed do not set out the rules for the next phase."],
 ["note","key","The 2023 rules estimated about 1,00,000 sewer and septic tank workers in towns and cities. A later release reported about 90,000 verified workers. These figures measure different things and come from different dates, so they cannot show that registration is complete. Separately, another release reported 983 machine-subsidy recipients. The figures should not be added or directly compared without a consistent definition and date."],
 ["src","PTI26; PIB26B; PIB26A; PIB26C. The full table is in the Annex (Progress figures)."]],
-kp:["Oct 2026: 90,194 verified, 88,222 kits, 80,180 Ayushman cards.","483 manual scavengers/family got a business subsidy 2023–24 to 2025–26.","Waste-picker counts vary: 3,78,547 / 5,00,013 / 3,36,492 profiled.","~1,00,000 estimated SSWs vs ~90,000 verified: not proof of completion."],
+kp:["Oct 2026: 90,194 verified, 88,222 kits, 80,180 Ayushman cards.","483 manual scavengers/family got a business subsidy 2023–24 to 2025–26.","Waste pickers profiled: 3,78,547 (Apr) / 5,00,013 (17 Sep) / 2,51,756 (22 Sep); 3,36,492 validated (Oct).","~1,00,000 estimated SSWs vs ~90,000 verified: not proof of completion."],
 q:[["How many manual scavengers and family members got a business subsidy from 2023–24 to 2025–26?",["483","983","1,562","5,632"],0,"483 (PIB26A)."],
 ["How many waste pickers did the September 2026 ministry release report as profiled?",["3,36,492","3,78,547","5,00,013","2,52,163"],2,"5,00,013, of whom 3,15,593 validated."],
 ["Do ~90,000 verified vs ~1,00,000 estimated SSWs prove registration is nearly complete?",["Yes","No — different measures and dates"],1,"They cannot show completeness."]]});
@@ -1033,7 +1137,7 @@ b:[["tbl",["When","What was reported","What the number counts"],[
 ["August 2025","84,902 sewer and septic tank workers validated; 45,871 safety kits; 354 safety equipment kits for emergency units; 54,140 covered by Ayushman Bharat and state health schemes; ₹20.36 crore subsidy to 707 sanitation workers and dependants; 37,980 waste pickers validated; 1,089 workshops on preventing hazardous cleaning; 568 sanitation authorities and 642 emergency units set up","First NAMASTE progress report"],
 ["2023–24 to 2025–26","5,632 manual scavengers and family members trained; 483 given a business subsidy","Help for manual scavengers to leave the work"],
 ["September 2026","90,186 sewer and septic tank workers validated; 5,449 safety trainings; 753 safety equipment sets for emergency units; 983 workers given ₹34.16 crore for machines","Machine subsidy is separate from help to leave the work"],
-["October 2026","90,194 verified; 88,222 given safety kits; 80,180 with Ayushman cards; 3,36,492 waste pickers profiled","Reported as “so far”, with no exact date"]]],
+["October 2026","90,194 verified; 88,222 given safety kits; 80,180 with Ayushman cards; 3,36,492 waste pickers validated","Reported as “so far”, with no exact date"]]],
 ["bars","Sewer and septic tank workers validated or verified, by release",[["Aug 2025",84902],["Apr 2026",89248],["Sep 2026",90186],["Oct 2026",90194]]],
 ["src","PIB22 p.5; PIB25 pp.1, 5; PIB26A; PIB26B; PTI26."]],
 kp:["Aug 2025: 84,902 SSWs, 45,871 kits, 707 subsidies (₹20.36 crore), 568 authorities, 642 ERSUs.","2023–24 to 2025–26: 5,632 trained, 483 subsidies.","Sept 2026: 5,449 safety trainings, 753 ERSU sets.","Oct 2026 figures are “so far” with no exact date."],
@@ -1124,6 +1228,7 @@ const HELP=[
 ["Scheduled Caste rights complaints (NCSC)","1800-118888","NCSC Karnataka office: 080-25537155, Koramangala","National"],
 ["Karnataka Social Welfare Department","080-22634300","Kalyana Kendra; scholarship helpline; Kalyana Mitra: 9482300400","Karnataka"],
 ["NSKFDC loans (New Delhi HQ)","011-26382476 / 77 / 78","NTSC, 3rd Floor, E-Block, NSIC, Okhla, New Delhi","National"],
+["Caste abuse or atrocity against an SC/ST worker","14566","National Helpline Against Atrocities; 24/7, Hindi, English and regional languages; also 1800-202-1989","National"],
 ["NCSK (New Delhi)","011-24648921 / 22","Lok Nayak Bhawan, Khan Market; 8921 tel / 8922 fax. Enquires and recommends; does not pay","National"],
 ["Deputy Commissioner, Bengaluru Urban (District Magistrate)","080-22211292","Kempegowda Road (K.G. Road), behind Kandaya Bhavana, 560009. Chairs the District Vigilance Committee","Bengaluru"],
 ["KSSKDC (state channelising agency)","Office","No. 19/4, 3rd Floor, Saira Bagh, Cunningham Road, Bengaluru","Karnataka"],
@@ -1157,24 +1262,25 @@ const TL=[
 ["31 Mar 2026","Initial NAMASTE plan period ends; continuation subject to review","NAMASTE"],
 ["23 Apr 2026","PIB: 89,248 SSWs validated; 3,78,547 waste pickers profiled","NAMASTE"],
 ["5 Aug 2026","PIB26A: 2024–25 survey finds no manual scavengers","NAMASTE"],
-["Sep 2026","90,186 SSWs validated; 983 machine subsidies (₹34.16 crore); 5,00,013 waste pickers profiled","NAMASTE"],
-["Oct 2026","90,194 verified; 88,222 kits; 80,180 Ayushman cards; 3,36,492 waste pickers profiled","NAMASTE"],
+["Sep 2026","90,186 SSWs validated; 983 machine-subsidy recipients (₹34.16 crore); waste pickers profiled reported as 5,00,013 (17 Sep) and 2,51,756 (22 Sep)","NAMASTE"],
+["Oct 2026","90,194 validated; 88,222 kits; 80,180 Ayushman cards; 3,36,492 waste pickers validated","NAMASTE"],
 ["2026–27","₹110 crore Budget Estimate for NAMASTE","NAMASTE"],
 ["31 Mar 2028","NCSK term ends","Other"],
 ["Mar 2030","PM SVANidhi open to","Other"],
 ["Mar 2031","Stand-Up India open to","Other"]];
 
 const CONFLICTS=[
-["₹40,000 one-time cash under NAMASTE",[["The law, SRMS and NAMASTE, lessons 2–3","Legacy OTCA appears in the FY 2025–26 outlay. A notional allocation does not establish withdrawal of entitlement or prove abolition."],["Other schemes, loans and Karnataka, lesson 6","The state (KSSKDC) keeps the ₹40,000 one-time cash that NAMASTE no longer funds."],["SRMS and NAMASTE report, overview and comparison","Not funded in full; the revised budget carries only a token ₹4,000 entry."],["SRMS and NAMASTE report, gaps","The report does not confirm whether newly identified manual scavengers still receive the ₹40,000 payment."]],"Say: NAMASTE carries only a token entry; Karnataka pays ₹40,000 through KSSKDC; whether new cases get it nationally is unconfirmed."],
-["Resource Organisation fee per DWCC",[["Scheme text, §7.3.2(B), p.11","₹10,000 a month × 12 = ₹1,20,000 per DWCC."],["Budget table, §11(C), p.18","₹60,000 per DWCC (₹0.6 crore for 100)."]],"The text was not revised to match. Quote both."],
-["Safety-training stipend for sewer workers",[["NAMASTE rules","₹500 stipend."],["2025–26 budget","₹1,000 including travel (25,000 workers at ₹4,405 each)."]],"One inconsistency remains in the revised rules."],
-["Waste pickers profiled",[["April 2026 (PIB, PRID 2255017)","3,78,547 profiled; 2,52,163 validated; 1,31,864 PPE."],["September 2026 (ministry)","5,00,013 profiled; 3,15,593 validated."],["October 2026 (PTI)","3,36,492 “profiled”."]],"The releases may count different steps but do not explain the difference."],
-["Sewer and septic tank workers verified",[["Aug 2025","84,902 validated."],["Apr 2026","89,248 validated."],["Sep 2026","90,186 validated."],["Oct 2026","90,194 verified."],["2023 rules estimate","About 1,00,000 in towns and cities."]],"Different measures and dates: they cannot show that registration is complete."],
-["Machine subsidies vs verified workers",[["Sep 2026","983 recipients, ₹34.16 crore."],["Ratio","About 1 per 92 verified workers (983 ÷ 90,186)."]],"The figures come from different reporting categories; the release does not establish that all 983 were among the 90,186."],
-["NAMASTE budget",[["FY 2025–26 guideline outlay / BE","₹130 crore."],["FY 2025–26 RE","₹100 crore."],["FY 2026–27 BE","₹110 crore."],["2023–26 plan","₹349.70 crore."]],"Compare like budget stages. Neither BE nor RE is expenditure; neither alone proves a benefit cut."],
-["Waste-picker targets",[["SRMS and NAMASTE report, overview","Scaled back: 15,000 trainees and 100 centres funded in 2025–26 vs 75,000 trainees and 750 centres in the original 2024–26 plan."],["The law, SRMS and NAMASTE, lesson 16","Programme ambitions and annual allocations are not directly comparable; no assumed halving of multi-year targets. FY 2025–26 also targets 75,000 PPE kits."]],"Both frame the same gap differently: quote the dated figures, not a percentage cut."],
-["Registration camp payment (resolved)",[["The law, SRMS and NAMASTE, lesson 14","₹2,000 per camp in FY 2025–26, not a payment to each worker."],["SRMS and NAMASTE report, section 4","Towns receive ₹2,000 for every 25 workers registered."],["NG23 budget table, p.16","₹2,000 per profiling camp, assuming an average of 25 sanitation workers per camp."]],"Resolved: both describe the same payment. The town receives ₹2,000 per camp, budgeted on about 25 workers; the worker receives nothing."],
-["Deaths and the 2024–25 survey",[["NCSK","1,056 deaths 1993–June 2023; 182 deaths Jan 2023–June 2026 (overlap six months)."],["2024–25 survey","No manual scavengers in any district."]],"Read together: deaths show dangerous cleaning still happens."]];
+["₹40,000 one-time cash","unclear","Karnataka still pays ₹40,000 through KSSKDC. Nationally, NAMASTE carries only a token budget line, so don’t promise it to a newly identified worker outside Karnataka.",[["SRMS guidelines (revised)","₹40,000 to one identified manual scavenger per family.","https://socialjustice.gov.in/writereaddata/UploadFile/Revised%20Scheme%20Guideline%20SRMS.pdf"],["SRMS and NAMASTE report, overview","Not funded in full; the revised budget carries only a token ₹4,000 entry."],["SRMS and NAMASTE report, gaps","Does not confirm whether newly identified manual scavengers still receive the payment."],["Other schemes, loans and Karnataka, lesson 6","Karnataka pays it through KSSKDC."]],"Say: NAMASTE carries only a token entry; Karnataka pays ₹40,000 through KSSKDC; whether new cases get it nationally is unconfirmed."],
+["Waste pickers counted","moving","Official counts of waste pickers jump around by month and by step. Use one dated figure and name the step: “profiled” (listed) or “validated” (checked with e-KYC).",[["23 April 2026 (PIB)","3,78,547 profiled; 2,52,163 validated; 1,31,864 PPE kits.","https://pib.gov.in/PressReleasePage.aspx?PRID=2255017"],["19 July 2026 (PIB)","2,81,117 validated.","https://pib.gov.in/PressReleasePage.aspx?PRID=2286362"],["17 September 2026 (PIB)","5,00,013 profiled; 3,15,593 validated.","https://pib.gov.in/PressReleasePage.aspx?PRID=2311712"],["22 September 2026 (ministry, via press)","2,51,756 profiled across 34 states and UTs.","https://organiser.org/2026/09/24/382320/bharat/over-90000-sewer-and-septic-tank-workers-validated-under-namaste-scheme-ministry/"],["27 October 2026 (DD India)","3,36,492 validated.","https://ddindia.co.in/2026/12/namaste-scheme-validates-over-90000-sanitation-workers-distributes-88222-ppe-kits/"]],"Two September figures are about two times apart. The releases do not explain why. Never add or subtract across releases."],
+["Sewer and septic tank workers counted","moving","About 90,000 sewer and septic tank workers are on the government list. That is not proof that every worker is registered.",[["August 2025 (PIB)","84,902 validated.","https://static.pib.gov.in/WriteReadData/specificdocs/documents/2025/sep/doc2025910632601.pdf"],["23 April 2026 (PIB)","90,942 profiled; 89,248 validated. The same 89,248 was repeated in a 13 September release.","https://pib.gov.in/PressReleasePage.aspx?PRID=2255017"],["19 July 2026 (PIB)","89,915 validated.","https://pib.gov.in/PressReleasePage.aspx?PRID=2286362"],["17 September 2026 (PIB)","90,157 profiled.","https://pib.gov.in/PressReleasePage.aspx?PRID=2311712"],["22 September 2026 (ministry)","90,186 validated."],["27 October 2026 (DD India)","90,194 validated.","https://ddindia.co.in/2026/12/namaste-scheme-validates-over-90000-sanitation-workers-distributes-88222-ppe-kits/"],["2023 rules estimate","About 1,00,000 in towns and cities."]],"“Profiled” and “validated” are different steps. Releases sometimes repeat an older figure, so check the date in the text, not just the release date."],
+["Machine subsidies","settled","983 workers have shared a subsidy worth about ₹34 crore, which bought 364 vehicles. Several workers share one vehicle, so this is not 983 machines.",[["23 April 2026 (PIB)","₹34.17 crore released to 983 sanitation workers for 364 vehicles.","https://pib.gov.in/PressReleasePage.aspx?PRID=2255017"],["22 September 2026 (ministry)","983 beneficiaries, ₹34.16 crore."],["Ratio","About 1 recipient per 92 validated workers (983 ÷ 90,186)."]],"The ₹0.01 crore gap is rounding between releases. The release does not establish that all 983 were among the validated workers."],
+["NAMASTE budget","settled","NAMASTE’s yearly budget has been ₹100–130 crore. A budget line is a plan, not money spent.",[["FY 2025–26 Budget Estimate","₹130 crore."],["FY 2025–26 Revised Estimate","₹100 crore."],["FY 2026–27 Budget Estimate","₹110 crore."],["2023–26 plan","₹349.70 crore.","https://static.pib.gov.in/WriteReadData/specificdocs/documents/2025/sep/doc2025910632601.pdf"]],"Compare like with like: budget estimate with budget estimate, revised with revised. Neither is expenditure; neither alone proves a benefit cut."],
+["Deaths in sewers and septic tanks","moving","People are still dying while cleaning sewers and septic tanks. NCSK updates its count as states report, so always say “as of” a date.",[["NCSK, as reported in the course","1,056 deaths, 1993 to June 2023 (24 states and UTs); 182 deaths, January 2023 to June 2026."],["Lok Sabha reply, July 2023","1,035 deaths since 1993.","https://scroll.in/latest/1045621/scroll_in"],["NCSK dynamic data","1,313 deaths, 1993 to 30 June 2025.","https://www.outlookindia.com/national/no-manual-scavenger-hence-no-scavenging-deaths-indian-government-in-parliament"],["Lok Sabha reply, 2026 (PIB)","332 deaths in 18 states and UTs, 1 January 2021 to 30 June 2026.","https://pib.gov.in/PressReleasePage.aspx?PRID=2287317"],["2024–25 survey","No manual scavengers in any district."]],"The government counts these as “hazardous cleaning” deaths, not “manual scavenging” deaths. Read together, the deaths show dangerous cleaning still happens."],
+["Resource Organisation fee per DWCC","unclear","A support group that runs a waste-sorting centre (DWCC) gets a fee, but the rules give two different amounts.",[["Scheme text, §7.3.2(B), p.11","₹10,000 a month × 12 = ₹1,20,000 per DWCC."],["Budget table, §11(C), p.18","₹60,000 per DWCC (₹0.6 crore for 100)."]],"The text was not revised to match. Quote both."],
+["Safety-training stipend for sewer workers","unclear","Sewer workers get paid for attending safety training. The rules say ₹500; the budget allows ₹1,000 with travel.",[["NAMASTE rules","₹500 stipend."],["2025–26 budget","₹1,000 including travel (25,000 workers at ₹4,405 each)."]],"One inconsistency remains in the revised rules."],
+["Waste-picker training targets","unclear","Fewer waste pickers will be trained each year than the original plan suggested. Quote the dated numbers, not a percentage cut.",[["SRMS and NAMASTE report, overview","15,000 trainees and 100 centres funded in 2025–26 vs 75,000 trainees and 750 centres in the original 2024–26 plan."],["The law, SRMS and NAMASTE, lesson 16","Multi-year ambitions and annual allocations are not directly comparable. FY 2025–26 also targets 75,000 PPE kits."]],"Both frame the same gap differently: quote the dated figures, not a percentage cut."],
+["Registration camp payment","resolved","The town gets ₹2,000 for running a registration camp. The worker gets nothing for attending.",[["NG23 budget table, p.16","₹2,000 per profiling camp, assuming about 25 workers per camp."],["SRMS and NAMASTE report, section 4","Towns receive ₹2,000 for every 25 workers registered."]],"Resolved: both describe the same payment."]];
+const CSTAT={settled:["Settled","Safe to quote with its date"],unclear:["Unclear","Quote both sources"],moving:["Changes often","Always say “as of” a date"],resolved:["Resolved","Sources agree"]};
 
 const FINDER={
 ms:{t:"Manual scavenger, or spouse / child aged 18+ not employed",get:["Training for a new job: free, ₹3,000 a month (Skill India Digital Hub)","Subsidy up to ₹5 lakh for any small business, alongside a bank loan (general subsidy is limited to this group)","Sanitation-business subsidy, subject to the scheme rules (also open to other sanitation workers and dependants)","Ayushman Bharat if not already covered","Karnataka: ₹40,000 one-time cash through KSSKDC"],proof:"A place on an official list or profile. If not on the survey list, apply in writing to the chief executive of the city body or panchayat (ss.12, 15). That starts an enquiry; it is not automatic identification.",go:"City corporation or panchayat; KSSKDC district office; NSKFDC (011-26382476)."},
@@ -1182,7 +1288,7 @@ ssw:{t:"Sewer or septic tank worker in a town or city",get:["NAMASTE profiling a
 other:{t:"Other sanitation worker",get:["Subsidy for sanitation businesses only, such as buying a cleaning vehicle","NSKFDC loans for any livelihood (no income ceiling)","Open-to-all cover: AB-PMJAY, PMJJBY + PMSBY (₹456 a year), ESIC, e-Shram"],proof:"Each scheme’s own rules; NSKFDC credit needs a place on a list or profile.",go:"KSSKDC or a bank; NSKFDC."},
 wp:{t:"Waste picker (town or village), six months or more in the work",get:["Validated profile and occupational ID via app with e-KYC","Safety kit: gloves, mask, aprons, bright jacket, boots, raincoat, cap","30 hours of training over five days with ₹1,000 through DBT","AB-PMJAY if not already enrolled; e-Shram; Pre-Matric scholarships for children","Groups running DWCCs: vehicle subsidy up to ₹5 lakh per centre, up to two vehicles"],proof:"A recent scrap-sale receipt, a note from a scrap dealer, confirmation from registered waste pickers or sanitation staff, membership of a waste-picker group, or any other relevant document.",go:"Town government or gram panchayat (often with local groups); in villages, data pass through the district Panchayati Raj office."},
 firm:{t:"Private cleaning firm or contractor",get:["25% machine subsidy, up to ₹10 lakh per unit (revised rules only)","SUY loan at 7–8% for ULBs and contractors"],proof:"An active MoHUA model contract.",go:"NSKFDC; the contracting city body."},
-fam:{t:"Family after a death or injury",get:["Supreme Court: ₹30 lakh per death (Oct 2023); at least ₹10 lakh disability; at least ₹20 lakh permanent disability","Earlier unpaid deaths also owed ₹30 lakh (Jan 2026); settled ₹10 lakh cases not reopened","Employer life insurance of ₹10 lakh (MS Act Rules, Rule 7(v))","State one-time assistance (KSSKDC and Social Welfare Department)","PMJJBY, PMSBY or ESIC if the worker was enrolled"],proof:"Hospital records; police FIR (s.22, cognisable and non-bailable).",go:"Care → police FIR → DM / Deputy Commissioner → claim from the agency concerned → Janaspandana 1902, NCSK or state commission (they enquire; they do not pay)."}};
+fam:{t:"Family after a death or injury",get:["Supreme Court: ₹30 lakh per death (Oct 2023); at least ₹10 lakh disability; at least ₹20 lakh permanent disability","Earlier unpaid deaths also owed ₹30 lakh (Jan 2026); settled ₹10 lakh cases not reopened","Employer life insurance of ₹10 lakh (MS Act Rules, Rule 7(v))","State one-time assistance (KSSKDC and Social Welfare Department)","PMJJBY, PMSBY or ESIC if the worker was enrolled"],proof:"Hospital records; police FIR (s.22, cognisable and non-bailable).",go:"Care → police FIR → DM / Deputy Commissioner → claim from the agency concerned → Janaspandana 1902, NCSK or state commission (they enquire; they do not pay). If caste abuse is involved: 14566."}};
 
 const NUMS=[
 ["₹40,000","SRMS one-time cash for one identified manual scavenger per family"],["₹7,000","Maximum monthly instalment of the SRMS one-time cash"],["₹3,000 a month","Stipend for training for a new job"],["₹3.25 lakh","SRMS back-ended subsidy cap before April 2021"],["₹5 lakh","Upfront subsidy cap from 1 April 2021 / general business subsidy"],["₹7.5 lakh","Maximum individual machine subsidy (Nov 2025)"],["₹25 lakh","Maximum group machine subsidy (₹5 lakh per member)"],["₹10 lakh per unit","Maximum subsidy for private firms with a model contract (25%)"],["₹2 lakh per unit","ERSU safety-device budget provision"],["₹4,000","Safety kit for surface-cleaning sewer workers"],["₹2,500","Waste-picker PPE budget unit cost"],["₹1,000","Waste-picker stipend for 30 hours over five days"],["₹250","Paid to the profiling body per validated waste-picker profile"],["₹2,000","Paid to the town per profiling camp (budgeted at about 25 workers per camp)"],["₹30 lakh","Compensation per sewer death (Oct 2023 order)"],["₹10 lakh","2014 compensation per death; employer life insurance under Rule 7(v)"],["₹20 lakh","Minimum compensation for permanent disability"],["1,056","Sewer deaths recorded 1993 to June 2023"],["182","Deaths January 2023 to June 2026"],["58,098","Received SRMS cash by Dec 2021; manual scavengers identified nationally"],["2,927","Manual scavengers identified in Karnataka (2013 and 2018 surveys)"],["983","Machine-subsidy recipients"],["₹34.16 crore","Machine subsidy paid to 983 people (Sept 2026)"],["89,248","SSWs validated, 23 April 2026"],["90,194","SSWs verified, October 2026"],["6,360","Sanitation workers validated in Karnataka, July 2025"],["₹130 crore","NAMASTE FY 2025–26 guideline outlay"],["₹110 crore","NAMASTE FY 2026–27 Budget Estimate"],["₹100 crore","NAMASTE FY 2025–26 Revised Estimate"],["₹349.70 crore","NAMASTE plan for 2023–26"],["₹52.51 crore","Waste-picker component, FY 2025–26"],["₹65.69 crore","Sewer and septic tank worker component, FY 2025–26"],["₹70 crore","SRMS budget 2022–23"],["₹456 a year","PMJJBY + PMSBY premiums together"],["₹21,000 a month","ESIC wage ceiling"],["1 in 92","Machine-subsidy recipients per verified worker"],["169","BWSSB jetting machines"],["15 days","Time to object to the first list under the MS Act"],["3 months","District Vigilance Committee review; banks’ loan decision time"],["6 months","Minimum time in work for waste pickers; NAMASTE max repayment break; State Monitoring Committee"],["483","Manual scavengers and family given a business subsidy 2023–24 to 2025–26"],["642","ERSUs set up by August 2025"]];
@@ -1201,7 +1307,7 @@ const SYSMAP={c:"Sanitation worker support in India",br:[
 ["Insurance and safety nets","AB-PMJAY ₹5 lakh, PMJJBY, PMSBY, ESIC, e-Shram","d2-03"],
 ["Karnataka and Bengaluru","KSSKDC ₹40,000, GBA and five corporations, BWSSB","d2-08"],
 ["Getting help","Get listed, carry papers, apply; after an accident act fast","d3-02"],
-["Money and reach","₹130 crore outlay · 90,194 verified · 983 machine subsidies","r-09"]]};
+["Money and reach","₹130 crore outlay · 90,194 validated · 983 subsidy recipients, 364 vehicles","r-09"]]};
 const VIZ={
 "d1-01":[["era",[[2007,2023.5,"SRMS: exit from manual scavenging","#1d4ed8"],[2023.5,2027,"NAMASTE: safety and dignity","#0f766e"]],[[2007,"Jan 2007: SRMS starts"],[2013.85,"Nov 2013: SRMS revised after the MS Act"],[2021.25,"Apr 2021: subsidy paid upfront, up to ₹5 lakh"],[2023.5,"Jul 2023: NAMASTE subsumes SRMS components"],[2024.5,"2024–25: waste pickers added"],[2026.25,"31 Mar 2026: initial plan period ends; continuation subject to review"]]]],
 "d1-02":[["delta","SRMS","Rehabilitation into alternative occupations","NAMASTE","Safety, dignity, mechanisation and livelihoods",
@@ -1239,8 +1345,8 @@ const VIZ={
 "r-06":[["flow",[["Six months in work","In a town or village"],["Register in app","Town or gram panchayat"],["Prove work","Receipt, dealer note, peers, group or other document"],["ID card","Each validated worker"],["Support","Kit, training, cover, DWCCs"]]]],
 "r-07":[["tree","Three routes onto the scheme",[["Manual scavengers","Survey, or apply at any time"],["Sewer and septic tank workers","ULB camps; Aadhaar or ration card + bank account"],["Waste pickers","App with e-KYC"]]]],
 "r-08":[["flow",[["Hurt or killed","Making a person clean a sewer or septic tank by hand without protection: illegal since 2013"],["Court-set amount","₹30 lakh death; ≥₹10 / ₹20 lakh disability"],["Agency pays","Not SRMS or NAMASTE"],["Track separately","From scheme benefits"]]]],
-"r-09":[["funnel",[["Verified (Oct 2026)",90194],["Safety kits",88222],["Ayushman cards",80180],["Machine subsidy (Sep 2026)",983],["MS business subsidy",483]]]],
-"r-10":[["mind","Gaps",[["Housing","No NAMASTE housing benefit identified"],["₹40,000","Unconfirmed for new cases"],["Coverage","Village SSWs, domestic workers"],["Complaints","No general worker line"],["Machines","983 vs 90,194 verified"],["Next phase","Rules not published"],["Data","No state compensation; figures not comparable"]]]],
+"r-09":[["funnel",[["Verified (Oct 2026)",90194],["Safety kits",88222],["Ayushman cards",80180],["Machine-subsidy recipients (Sep 2026)",983],["MS business subsidy",483]]]],
+"r-10":[["mind","Gaps",[["Housing","No NAMASTE housing benefit identified"],["₹40,000","Unconfirmed for new cases"],["Coverage","Village SSWs, domestic workers"],["Complaints","No general worker line"],["Machines","983 recipients, 364 vehicles, vs 90,194 verified"],["Next phase","Rules not published"],["Data","No state compensation; figures not comparable"]]]],
 "r-11":[["layers",[["National","MoSJE (SRMS)","MoSJE + MoHUA jointly; NSKFDC implements and buys kits"],["State","SCAs and bankers’ committees","State Director, Coordinator, 55 PMUs, working group"],["Town / district","Vigilance Committees","Nodal officers, ERSUs, DM as sanitation authority"],["Money","Spend first, reimbursed","PFMS, moving to Treasury Single Account"]],["Level","SRMS","NAMASTE"]]],
 "r-13":[["stack","2025–26 budget split: ₹130 crore",[["SSWs (excluding manual scavengers)",65.69],["Manual scavengers",8.02],["Waste pickers",52.51],["Administration (3%)",3.78]],"₹ crore"]]
 };
@@ -1261,7 +1367,7 @@ const fmt=n=>Number(n).toLocaleString("en-IN");
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const STATUS={Covered:"good",High:"good",Partial:"mid",Medium:"mid",Gap:"bad",Low:"bad",None:"bad"};
 const P={home:"M3 11l9-7 9 7M5 10v10h14V10",scale:"M12 4v16M5 20h14M6 8h12M6 8l-3 7a3 3 0 006 0zM18 8l-3 7a3 3 0 006 0z",coins:"M4 7c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3zM4 7v5c0 1.7 3.6 3 8 3s8-1.3 8-3V7M4 12v5c0 1.7 3.6 3 8 3s8-1.3 8-3v-5",hand:"M7 11V6a2 2 0 014 0v5M11 10V4a2 2 0 014 0v7M15 10V6a2 2 0 014 0v8a7 7 0 01-7 7h-1a7 7 0 01-6-3.5L3 14a2 2 0 013.5-2L7 13",doc:"M6 3h9l4 4v14H6zM14 3v5h5M9 12h7M9 16h7",compass:"M12 3a9 9 0 100 18 9 9 0 000-18zM15.5 8.5l-2 5-5 2 2-5z",book:"M4 5a2 2 0 012-2h13v16H6a2 2 0 00-2 2zM4 5v16M8 7h7",phone:"M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2",clock:"M12 3a9 9 0 100 18 9 9 0 000-18zM12 7v5l3 3",target:"M12 3a9 9 0 100 18 9 9 0 000-18zM12 7a5 5 0 100 10 5 5 0 000-10zM12 11a1 1 0 100 2 1 1 0 000-2z",alert:"M12 3l10 18H2zM12 10v5M12 18v.5",award:"M12 3a6 6 0 100 12 6 6 0 000-12zM8.5 14L7 21l5-3 5 3-1.5-7",info:"M12 3a9 9 0 100 18 9 9 0 000-18zM12 11v6M12 7.5v.5",map:"M12 12m-3 0a3 3 0 106 0 3 3 0 10-6 0M12 3v6M12 15v6M3 12h6M15 12h6",flow:"M4 5h6v5H4zM14 14h6v5h-6zM7 10v4a2 2 0 002 2h5",list:"M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01",quiz:"M9 9a3 3 0 115 2c-1 .7-2 1.3-2 3M12 18v.5M12 3a9 9 0 100 18 9 9 0 000-18z",arrow:"M5 12h14M13 6l6 6-6 6"};
-const TELRE=/(1800[ -]\d{3}[ -]\d{4}|1800-\d{6}|0\d{2,3}-\d{7,8}|9482300400|\b14420\b|\b14434\b|\b14555\b|\b1902\b|\b1916\b|\bstate 104\b)/g;
+const TELRE=/(1800[ -]\d{3}[ -]\d{4}|1800-\d{6}|0\d{2,3}-\d{7,8}|9482300400|\b14420\b|\b14566\b|\b14434\b|\b14555\b|\b1902\b|\b1916\b|\bstate 104\b)/g;
 function telify(root){const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentElement.closest("a,button,time,script,style,textarea,input,.drillnum")?NodeFilter.FILTER_REJECT:(TELRE.lastIndex=0,TELRE.test(n.nodeValue))?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT});const ns=[];while(w.nextNode())ns.push(w.currentNode);
  ns.forEach(n=>{const f=document.createDocumentFragment();let last=0;n.nodeValue.replace(TELRE,(m,_,off)=>{f.append(n.nodeValue.slice(last,off));if(m.startsWith("state ")){f.append("state ");off+=6;m=m.slice(6)}const a=document.createElement("a");a.className="tel";a.href="tel:"+m.replace(/\D/g,"");a.textContent=m;a.setAttribute("aria-label","Call "+m);f.append(a);last=off+m.length;return m});f.append(n.nodeValue.slice(last));n.replaceWith(f)})}
 function finish(){telify(main);main.querySelectorAll('a[href^="http"]').forEach(a=>{a.target="_blank";a.rel="noopener noreferrer"})}
@@ -1269,7 +1375,60 @@ const ic=k=>`<svg class="i" viewBox="0 0 24 24"><path d="${P[k]}"/></svg>`;
 const LD=m=>COL[m][1].match(/light-dark\(([^,]+),([^)]+)\)/);
 const cv=m=>{const x=LD(m);return `--cl:${x[1]};--ck:${x[2]};--cd:${COL[m][0]}`};
 const TOOLS=[["finder","Who gets what","compass","Pick a worker group: benefits, proof, office"],["glossary","Glossary","book",""],["helplines","Helplines and offices","phone",""],["timeline","Timeline 1993–2031","clock",""],["drill","Key figures drill","target",""],["differ","Where sources differ","alert",""],["exam","Final exam","award",""]];
-TOOLS[1][3]=GLOSS.length+" terms as flip cards";TOOLS[2][3]=HELP.length+" numbers and addresses";TOOLS[3][3]=TL.length+" dated events on one line";TOOLS[4][3]=NUMS.length+" numbers to match";TOOLS[5][3]=CONFLICTS.length+" figures to quote with care";TOOLS[6][3]="20 fresh questions each time";
+TOOLS[1][3]=GLOSS.length+" terms as flip cards";TOOLS[2][3]=HELP.length+" numbers and addresses";TOOLS[3][3]=TL.length+" dated events on one line";TOOLS[4][3]=NUMS.length+" numbers to match";TOOLS[5][3]=CONFLICTS.length+" figures, with what to tell a worker";TOOLS[6][3]="20 fresh questions each time";
+/* ---------- engagement: XP, streaks, daily goal, badges ---------- */
+const dayKey=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const today=()=>dayKey(new Date());
+ST.days=ST.days||[];ST.badges=ST.badges||{};ST.visits=ST.visits||{};ST.daily=ST.daily||{};ST.right=ST.right||0;
+const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const LV=["Newcomer","Listener","Field helper","Rights guide","Case worker","Advocate","Champion","Mentor","Trainer of trainers"];
+const GOAL=2;
+const BADGES=[
+ ["first","🌱","First step","Finish your first lesson",()=>GX.nd()>=1],
+ ["five","🚀","Getting going","Finish 5 lessons",()=>GX.nd()>=5],
+ ["half","🏔️","Halfway up","Finish half of all lessons",()=>GX.nd()>=Math.ceil(L.length/2)],
+ ...MODULES.map(m=>["c-"+m.id,"🎓","Course complete",m.t,()=>byMod(m.id).every(l=>ST.done[l.id])]),
+ ["ace","🎯","Sharp eye","Get every answer right in a lesson quiz",()=>L.some(l=>l.q.length>1&&ST.score[l.id]===l.q.length)],
+ ["streak3","🔥","On a roll","Learn three days in a row",()=>GX.streak()>=3],
+ ["streak7","☄️","Week of learning","Learn seven days in a row",()=>GX.streak()>=7],
+ ["goal","✅","Daily goal","Finish "+GOAL+" lessons in one day",()=>Object.values(ST.daily).some(n=>n>=GOAL)],
+ ["checker","🔎","Fact checker","Open “Where sources differ”",()=>!!ST.visits.differ],
+ ["explorer","🧭","Explorer","Open every toolkit page",()=>TOOLS.every(t=>ST.visits[t[0]])],
+ ["drill","🧠","Number cruncher","Get 20 figures right in drills and exams",()=>ST.right>=20],
+ ["exam80","🏅","Exam ready","Score 80% or more in the final exam",()=>(ST.score.exam||0)>=80],
+ ["exam100","🏆","Perfect paper","Score 100% in the final exam",()=>(ST.score.exam||0)>=100],
+ ["grad","👑","Graduate","Finish all "+L.length+" lessons",()=>GX.nd()>=L.length]];
+const GX={
+ nd:()=>L.filter(l=>ST.done[l.id]).length,
+ xp(){let x=this.nd()*20;for(const k in ST.score)if(k!=="exam")x+=5*(ST.score[k]||0);return x+(ST.score.exam||0)+Object.keys(ST.visits).length*5+ST.right*2},
+ lv(){const x=this.xp(),n=Math.floor(x/150);return {n:n+1,name:LV[Math.min(n,LV.length-1)],p:(x%150)/150,next:150-x%150}},
+ streak(){const s=new Set(ST.days);let d=new Date(),n=0;if(!s.has(dayKey(d)))d.setDate(d.getDate()-1);while(s.has(dayKey(d))){n++;d.setDate(d.getDate()-1)}return n},
+ todayN:()=>ST.daily[today()]||0,
+ touch(){const t=today();if(!ST.days.includes(t)){ST.days.push(t);ST.days=ST.days.slice(-400)}save()},
+ visit(k){if(!ST.visits[k]){ST.visits[k]=1;save();this.check()}},
+ lessonDone(){const t=today();ST.daily[t]=(ST.daily[t]||0)+1;this.touch();const n=ST.daily[t];
+  if(n===GOAL)this.toast("✅","Daily goal reached","Come back tomorrow to keep your streak.");else this.toast("📘","Lesson complete","+20 XP · "+n+" of "+GOAL+" today");this.burst(60);this.check();this.pill()},
+ fly(el,txt){if(!el||RM)return;const r=el.getBoundingClientRect(),f=document.createElement("span");f.className="xpfly";f.textContent=txt;f.style.left=(r.right-70)+"px";f.style.top=(r.top-4)+"px";document.body.append(f);setTimeout(()=>f.remove(),1000)},
+ check(){BADGES.forEach(([id,em,t,d,ok])=>{if(!ST.badges[id]&&ok()){ST.badges[id]=today();save();this.toast(em,"Badge earned: "+t,d);this.burst(140)}});this.pill()},
+ q:[],busy:false,
+ toast(em,t,d){this.q.push([em,t,d]);if(!this.busy)this.next()},
+ next(){const x=this.q.shift();if(!x){this.busy=false;return}this.busy=true;let el=document.getElementById("toast");if(!el){el=document.createElement("div");el.id="toast";el.className="toast";el.setAttribute("role","status");el.setAttribute("aria-live","polite");document.body.append(el)}
+  el.innerHTML=`<span class="em">${x[0]}</span><span><b>${x[1]}</b><small>${x[2]}</small></span>`;requestAnimationFrame(()=>el.classList.add("on"));setTimeout(()=>{el.classList.remove("on");setTimeout(()=>this.next(),300)},2600)},
+ burst(n){if(RM)return;let c=document.getElementById("confetti");if(!c){c=document.createElement("canvas");c.id="confetti";document.body.append(c)}
+  const W=c.width=innerWidth,H=c.height=innerHeight,x=c.getContext("2d"),cols=["#2dd4bf","#818cf8","#f59e0b","#f472b6","#34d399","#60a5fa"];
+  const ps=Array.from({length:n},()=>({x:W/2+(Math.random()-.5)*W*.3,y:H*.35,vx:(Math.random()-.5)*12,vy:-Math.random()*12-4,s:Math.random()*7+4,r:Math.random()*6,vr:(Math.random()-.5)*.3,c:cols[n%7+Math.floor(Math.random()*6)%6]}));
+  ps.forEach(p=>p.c=cols[Math.floor(Math.random()*cols.length)]);let t=0;const step=()=>{x.clearRect(0,0,W,H);t++;ps.forEach(p=>{p.vy+=.35;p.vx*=.99;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;x.save();x.translate(p.x,p.y);x.rotate(p.r);x.globalAlpha=Math.max(0,1-t/110);x.fillStyle=p.c;x.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);x.restore()});if(t<110)requestAnimationFrame(step);else x.clearRect(0,0,W,H)};step()},
+ pill(){const g=document.getElementById("gp");if(!g)return;const s=this.streak();g.innerHTML=`<a class="fire" href="#home" title="Day streak">🔥 ${s}</a><a href="#home" title="Level ${this.lv().n}: ${this.lv().name}">⭐ ${fmt(this.xp())}<span class="xpw"> XP</span></a>`},
+ panel(){const s=this.streak(),v=this.lv(),tn=this.todayN(),nb=Object.keys(ST.badges).length,gp=Math.min(1,tn/GOAL),r=16,c=2*Math.PI*r;
+  return `<div class="gpanel">
+  <div class="gstat"><span class="gi f">🔥</span><div><b>${s} day${s===1?"":"s"}</b><small>${s?"Day streak":"Start a streak today"}</small></div></div>
+  <div class="gstat"><span class="gi x">⭐</span><div style="flex:1"><b>Level ${v.n}</b><small>${v.name} · ${fmt(this.xp())} XP</small><div class="lvbar"><i style="width:${v.p*100}%"></i></div></div></div>
+  <div class="gstat"><svg width="44" height="44" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="${r}" fill="none" stroke="var(--soft)" stroke-width="5"/><circle cx="20" cy="20" r="${r}" fill="none" stroke="#16a34a" stroke-width="5" stroke-linecap="round" stroke-dasharray="${c*gp} ${c}" transform="rotate(-90 20 20)"/></svg><div><b>${Math.min(tn,GOAL)} / ${GOAL}</b><small>${tn>=GOAL?"Daily goal done":"Lessons today"}</small></div></div>
+  <div class="gstat"><span class="gi b">🏅</span><div><b>${nb} / ${BADGES.length}</b><small>Badges earned</small></div></div></div>`},
+ fotd(){const d=new Date(),i=(d.getFullYear()*372+d.getMonth()*31+d.getDate())%NUMS.length,[n,t]=NUMS[i];
+  return `<div class="fotd" id="fotd"><div class="num">${n}</div><div><small>Figure of the day</small><span class="ans">${t}</span></div><button class="btn ghost" id="fotdb">Reveal</button></div>`},
+ badges(){return `<div class="badges">${BADGES.map(([id,em,t,d])=>`<div class="bdg ${ST.badges[id]?"":"lock"}"><span class="em">${em}</span><b>${t}</b><small>${d}</small></div>`).join("")}</div>`}
+};
 
 /* ---------- diagram renderers ---------- */
 function mind(c,br,sub){
@@ -1353,7 +1512,7 @@ L.forEach(l=>{l.text=strip([l.t,l.lead,flat(l.b),flat(l.kp)].join(" "));l.min=Ma
 function quizHTML(qs){return qs.map((q,i)=>`<div class="qq"><p>${i+1}. ${q[0]}</p><div class="opts">${q[1].map((o,j)=>`<button class="opt" data-i="${i}" data-j="${j}">${o}</button>`).join("")}</div><div class="why" role="status" aria-live="polite"></div></div>`).join("")}
 function bindQuiz(root,qs,onDone){const ans={};root.addEventListener("click",e=>{const b=e.target.closest(".opt");if(!b||b.disabled)return;const i=+b.dataset.i,j=+b.dataset.j,q=qs[i],box=b.closest(".qq");
  box.querySelectorAll(".opt").forEach((o,k)=>{o.disabled=true;if(k===q[2])o.classList.add("right")});if(j!==q[2])b.classList.add("wrong");
- const w=box.querySelector(".why");w.hidden=false;w.innerHTML=(j===q[2]?"<b>Right.</b> ":"<b>Not quite.</b> ")+q[3];ans[i]=j===q[2];
+ const w=box.querySelector(".why");w.hidden=false;w.innerHTML=(j===q[2]?"<b>Right.</b> ":"<b>Not quite.</b> ")+q[3];if(j===q[2])GX.fly(b,"+5 XP");ans[i]=j===q[2];
  if(Object.keys(ans).length===qs.length)onDone(Object.values(ans).filter(Boolean).length)})}
 const ring=(p,col)=>{const r=14,c=2*Math.PI*r;return `<svg class="ring" viewBox="0 0 34 34"><circle cx="17" cy="17" r="${r}" stroke="rgba(255,255,255,.15)" stroke-width="3" fill="none"/><circle cx="17" cy="17" r="${r}" stroke="${col}" stroke-width="3" fill="none" stroke-dasharray="${c*p} ${c}" transform="rotate(-90 17 17)" stroke-linecap="round"/><text x="17" y="20.5" text-anchor="middle">${Math.round(p*100)}</text></svg>`};
 
@@ -1382,16 +1541,19 @@ function home(){
  <p class="lead">${all} short lessons with diagrams and a quiz after each. Covers the law, the schemes, loans and insurance, Karnataka offices, and what to do after an accident.</p>
  <div class="row"><a class="btn" href="#${next.id}">${d?"Continue":"Start learning"}</a><a class="btn ghost" href="#exam">Take the final exam</a></div></div>
  <div><div class="prg"><div class="big">${Math.round(d/all*100)}%</div><div style="font-size:14px;opacity:.9">${d} of ${all}<br>lessons done</div></div>${ST.score.exam!=null?`<div class="best">Best final-exam score: <b>${ST.score.exam}%</b></div>`:""}</div></div></div>
- <div class="inner">
+ <div class="inner">${GX.panel()}${GX.fotd()}
  <div class="sec"><h2>How the system works, in four stages</h2></div>
  <p class="cap">Read left to right: the law sets duties, schemes turn them into support, institutions deliver it, and workers claim it. Select any box to open the lesson that explains it.</p>
  ${stages()}
  <div class="sec"><h2>Courses</h2></div>
  <div class="courses">${MODULES.map(m=>{const ls=byMod(m.id),dd=ls.filter(l=>ST.done[l.id]).length;return `<a class="course" style="${cv(m.id)}" href="#c-${m.id}"><span class="cic">${ic(ICON[m.id])}</span><b>${m.t}</b><span>${m.s}</span><small>${ls.length} lessons · ${dd} done</small><div class="meter"><i style="width:${dd/ls.length*100}%"></i></div></a>`}).join("")}</div>
+ <div class="sec"><h2>Badges</h2><span class="tag">${Object.keys(ST.badges).length} of ${BADGES.length} earned</span></div>
+ ${GX.badges()}
  <div class="sec"><h2>Toolkit</h2></div>
  <div class="tools">${TOOLS.map(([k,t,i,d])=>`<a href="#${k}"><span class="ti">${ic(i)}</span><div>${t}<span>${d}</span></div></a>`).join("")}</div>
- <div class="note" style="margin-top:28px">${ic("info")}<div>Content checked against the source documents (SRMS 2013, RBI 2008, PIB 2022 and 2025, NAMASTE guidelines 2023 and revised, SOP 2023, waste-picker guidelines 2024 and revised, TMS 2025 and the MoHUA model contract) on 4 December 2026. Figures are dated and are not added across releases. Reconfirm helpline numbers before use. Progress is saved in this browser. <button class="btn ghost" id="reset" style="min-height:34px;padding:4px 12px;margin-left:6px">Reset progress</button></div></div></div>`;
- $("#reset").onclick=e=>{if(e.target.dataset.sure){ST={done:{},score:{}};save();render()}else{e.target.dataset.sure=1;e.target.textContent="Tap again to clear"}};
+ <div class="note" style="margin-top:28px">${ic("info")}<div>Content checked against the source documents (SRMS 2013, RBI 2008, PIB 2022 and 2025, NAMASTE guidelines 2023 and revised, SOP 2023, waste-picker guidelines 2024 and revised, TMS 2025 and the MoHUA model contract) on 4 December 2026. Progress figures, waste-picker counts, death counts and helplines re-checked against PIB, NCSK and official portals on 18 December 2026. Figures are dated and are not added across releases. Reconfirm helpline numbers before use. Progress, streaks and badges are saved in this browser only. <button class="btn ghost" id="reset" style="min-height:34px;padding:4px 12px;margin-left:6px">Reset progress</button></div></div></div>`;
+ $("#fotdb").onclick=e=>{$("#fotd").classList.toggle("open");e.target.textContent=$("#fotd").classList.contains("open")?"Hide":"Reveal";if($("#fotd").classList.contains("open")&&!ST.visits.fotd){ST.visits.fotd=1;save();GX.pill()}};
+ $("#reset").onclick=e=>{if(e.target.dataset.sure){ST={done:{},score:{},days:[],badges:{},visits:{},daily:{},right:0};save();render()}else{e.target.dataset.sure=1;e.target.textContent="Tap again to clear"}};
 }
 function course(m){
  setC(m.id);const ls=byMod(m.id),d=ls.filter(l=>ST.done[l.id]).length,next=ls.find(l=>!ST.done[l.id])||ls[0];
@@ -1414,8 +1576,8 @@ function lesson(l){
  <div class="row"><button class="btn ${ST.done[l.id]?"ghost":""}" id="mark">${ST.done[l.id]?"Completed. Mark as not done":"Mark lesson complete"}</button></div>
  <div class="pager">${pv?`<a href="#${pv.id}"><small>Previous</small>${pv.t}</a>`:"<span></span>"}${nx?`<a class="nx" href="#${nx.id}"><small>${nx.m!==l.m?"Next course: "+modOf(nx.m).t:"Next"}</small>${nx.t}</a>`:`<a class="nx" href="#exam"><small>Finished</small>Take the final exam</a>`}</div></div>`;
  main.querySelector(".jump").onclick=e=>{const a=e.target.closest("a");if(!a)return;e.preventDefault();document.getElementById("s-"+a.dataset.j).scrollIntoView({behavior:"smooth"})};
- bindQuiz($("#qz"),l.q,s=>{ST.score[l.id]=s;ST.done[l.id]=true;save();$("#qs").textContent=`You scored ${s} of ${l.q.length}. Lesson marked complete.`;$("#mark").textContent="Completed. Mark as not done";$("#mark").classList.add("ghost");nav()});
- $("#mark").onclick=()=>{ST.done[l.id]=!ST.done[l.id];save();const b=$("#mark");b.textContent=ST.done[l.id]?"Completed. Mark as not done":"Mark lesson complete";b.classList.toggle("ghost",!!ST.done[l.id]);const cr=main.querySelector(".band .crumb"),ex=cr.querySelector(".cmpd");if(ST.done[l.id]&&!ex)cr.insertAdjacentHTML("beforeend","<span class=\"cmpd\">✓ Completed</span>");if(!ST.done[l.id]&&ex)ex.remove();nav()};
+ bindQuiz($("#qz"),l.q,s=>{const was=ST.done[l.id];ST.score[l.id]=Math.max(ST.score[l.id]||0,s);ST.done[l.id]=true;save();if(!was)GX.lessonDone();else{GX.touch();GX.check()}if(s===l.q.length&&l.q.length>1)GX.burst(90);$("#qs").textContent=`You scored ${s} of ${l.q.length}. Lesson marked complete.`;$("#mark").textContent="Completed. Mark as not done";$("#mark").classList.add("ghost");nav()});
+ $("#mark").onclick=()=>{ST.done[l.id]=!ST.done[l.id];save();if(ST.done[l.id])GX.lessonDone();else GX.pill();const b=$("#mark");b.textContent=ST.done[l.id]?"Completed. Mark as not done":"Mark lesson complete";b.classList.toggle("ghost",!!ST.done[l.id]);const cr=main.querySelector(".band .crumb"),ex=cr.querySelector(".cmpd");if(ST.done[l.id]&&!ex)cr.insertAdjacentHTML("beforeend","<span class=\"cmpd\">✓ Completed</span>");if(!ST.done[l.id]&&ex)ex.remove();nav()};
  const st=main.querySelector(".stepper .on");if(st)st.scrollIntoView({block:"nearest",inline:"center"});
  calcRun();
 }
@@ -1452,22 +1614,25 @@ function drill(){
  const draw=()=>{if(k>=order.length){$("#dbox").innerHTML=`<div class="drillnum">${right} / ${seen}</div><p>All figures seen.</p><button class="btn" id="again">Go again</button>`;$("#again").onclick=drill;return}
   const i=order[k],opts=shuffle([i,...shuffle(NUMS.map((_,j)=>j).filter(j=>j!==i)).slice(0,3)]);$("#dp").style.width=k/order.length*100+"%";
   $("#dbox").innerHTML=`<p class="cap">${k+1} of ${order.length} · ${right} right so far</p><div class="drillnum">${NUMS[i][0]}</div><div class="opts">${opts.map(o=>`<button class="opt" data-o="${o}">${NUMS[o][1]}</button>`).join("")}</div><div class="row"><button class="btn" id="dn" hidden>Next figure</button></div>`;
-  $("#dbox").querySelector(".opts").onclick=e=>{const b=e.target.closest(".opt");if(!b||b.disabled)return;seen++;$("#dbox").querySelectorAll(".opt").forEach(o=>{o.disabled=true;if(+o.dataset.o===i)o.classList.add("right")});if(+b.dataset.o===i)right++;else b.classList.add("wrong");$("#dn").hidden=false;$("#dn").focus()};
+  $("#dbox").querySelector(".opts").onclick=e=>{const b=e.target.closest(".opt");if(!b||b.disabled)return;seen++;$("#dbox").querySelectorAll(".opt").forEach(o=>{o.disabled=true;if(+o.dataset.o===i)o.classList.add("right")});if(+b.dataset.o===i){right++;ST.right++;save();GX.fly(b,"+2 XP");GX.touch();GX.check()}else b.classList.add("wrong");$("#dn").hidden=false;$("#dn").focus()};
   $("#dn").onclick=()=>{k++;draw()}};draw();
 }
 function differ(){
- setC(null);main.innerHTML=toolBand("Where the sources differ, and how to quote them",`${CONFLICTS.length} figures where the courses or the government releases give different numbers or frame them differently. Quote the dated figure with its source.`)+`<div class="inner"><div class="sec"><h2>Contents</h2></div><ol class="toc">${CONFLICTS.map((c,i)=>`<li><a href="#" data-x="${i}">${c[0]}</a></li>`).join("")}</ol>${CONFLICTS.map(([t,rows,v],i)=>`<div class="sec" id="x-${i}"><h2>${t}</h2></div><div class="cmp">${rows.map(([s,x])=>`<div><b>${s}</b><span>${x}</span></div>`).join("")}</div><div class="note key">${ic("info")}<div>${v}</div></div>`).join("")}</div>`;
- main.querySelectorAll("[data-x]").forEach(a=>a.onclick=e=>{e.preventDefault();document.getElementById("x-"+a.dataset.x).scrollIntoView({behavior:"smooth"})});
+ setC(null);const fil=["all","settled","unclear","moving","resolved"];let cur="all";
+ main.innerHTML=toolBand("Where the sources differ",`${CONFLICTS.length} figures that official sources report differently. Each card starts with what to tell a worker; open “For reports” for the sources.`)+`<div class="inner"><div class="chipbar" id="cf"></div><div class="dgrid" id="dg"></div></div>`;
+ const draw=()=>{$("#cf").innerHTML=fil.map(f=>`<button class="${f===cur?"on":""}" data-f="${f}">${f==="all"?"All":CSTAT[f][0]}<i>${f==="all"?CONFLICTS.length:CONFLICTS.filter(c=>c[1]===f).length}</i></button>`).join("");
+  $("#dg").innerHTML=CONFLICTS.map((c,i)=>[c,i]).filter(([c])=>cur==="all"||c[1]===cur).map(([[t,st,plain,rows,v],i])=>`<article class="dcard st-${st}" id="x-${i}"><header><span class="sbadge">${CSTAT[st][0]}</span><small>${CSTAT[st][1]}</small></header><h3>${t}</h3><div class="tell"><small>What to tell a worker</small><p>${plain}</p></div><details><summary>For reports: ${rows.length} sources</summary><ol class="srcs">${rows.map(([sr,x,u])=>`<li><b>${u?`<a href="${u}">${sr}</a>`:sr}</b><span>${x}</span></li>`).join("")}</ol><p class="howq">${ic("info")}<span>${v}</span></p></details></article>`).join("");finish()};
+ $("#cf").onclick=e=>{const b=e.target.closest("button");if(!b)return;cur=b.dataset.f;draw()};draw();GX.visit("differ");
 }
 function exam(){
  setC(null);const pool=[];L.forEach(l=>l.q.forEach(q=>pool.push([...q,l.id])));const qs=shuffle(pool).slice(0,20);let k=0,right=0;const miss=[];
  main.innerHTML=toolBand("Final exam",`20 questions drawn at random from ${pool.length} across all four courses. Answer, read the explanation, move on.`)+`<div class="inner"><div class="prog"><i id="ep" style="width:0"></i></div><div id="ebox"></div></div>`;
  const draw=()=>{$("#ep").style.width=k/qs.length*100+"%";
-  if(k>=qs.length){const pct=Math.round(right/qs.length*100);ST.score.exam=Math.max(ST.score.exam||0,pct);save();
+  if(k>=qs.length){const pct=Math.round(right/qs.length*100);ST.score.exam=Math.max(ST.score.exam||0,pct);save();GX.touch();if(pct>=80)GX.burst(160);GX.check();
    $("#ebox").innerHTML=`<div class="drillnum">${right} / ${qs.length}</div><p class="lead">${pct>=80?"Strong command of the material.":pct>=60?"Good grasp. Review the lessons below.":"Worth another pass through the lessons below."} Best score so far: ${ST.score.exam}%.</p>${miss.length?`<h2>Review these lessons</h2>${miss.map(([q,id])=>{const l=L.find(x=>x.id===id);return `<a class="hit" href="#${id}"><small>${modOf(l.m).t}</small>${l.t}<span>${q}</span></a>`}).join("")}`:""}<div class="row"><button class="btn" id="ag">New exam</button></div>`;$("#ag").onclick=exam;return}
   const q=qs[k],l=L.find(x=>x.id===q[4]);main.style.cssText=cv(l.m);
   $("#ebox").innerHTML=`<div class="quiz"><div class="qq"><p class="cap" style="font-weight:600">Question ${k+1} of ${qs.length} · ${esc(modOf(l.m).t)} · ${esc(l.t)}</p><p>${q[0]}</p><div class="opts">${q[1].map((o,j)=>`<button class="opt" data-j="${j}">${o}</button>`).join("")}</div><div class="why" role="status" aria-live="polite"></div></div></div><div class="row"><button class="btn" id="en" hidden>Next question</button></div>`;
-  $("#ebox").querySelector(".opts").onclick=e=>{const b=e.target.closest(".opt");if(!b||b.disabled)return;const j=+b.dataset.j;$("#ebox").querySelectorAll(".opt").forEach((o,x)=>{o.disabled=true;if(x===q[2])o.classList.add("right")});if(j===q[2])right++;else{b.classList.add("wrong");miss.push([q[0],q[4]])}const w=$("#ebox .why");w.hidden=false;w.innerHTML=q[3];$("#en").hidden=false;$("#en").focus()};
+  $("#ebox").querySelector(".opts").onclick=e=>{const b=e.target.closest(".opt");if(!b||b.disabled)return;const j=+b.dataset.j;$("#ebox").querySelectorAll(".opt").forEach((o,x)=>{o.disabled=true;if(x===q[2])o.classList.add("right")});if(j===q[2]){right++;ST.right++;save();GX.fly(b,"+2 XP")}else{b.classList.add("wrong");miss.push([q[0],q[4]])}const w=$("#ebox .why");w.hidden=false;w.innerHTML=q[3];$("#en").hidden=false;$("#en").focus()};
   $("#en").onclick=()=>{k++;draw()}};draw();
 }
 function search(term){
@@ -1489,7 +1654,8 @@ function render(){
  $("#q").value="";
  const l=L.find(x=>x.id===h),m=h.startsWith("c-")&&modOf(h.slice(2));
  if(l)lesson(l);else if(m)course(m);else({finder,glossary,helplines,timeline,drill,differ,exam}[h]||home)();
- nav();finish();window.scrollTo(0,0);
+ if(TOOLS.some(t=>t[0]===h))GX.visit(h);
+ nav();finish();GX.pill();window.scrollTo(0,0);
 }
 const curT=()=>document.documentElement.dataset.theme||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");
 try{const t=localStorage.getItem("swlp-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}
